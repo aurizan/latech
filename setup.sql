@@ -7,6 +7,9 @@ create table if not exists public.docs (
   primary key (col, id)
 );
 alter table public.docs enable row level security;
+-- Dá acesso à tabela para quem fez login (projetos novos do Supabase não fazem isso sozinhos).
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on table public.docs to authenticated;
 -- Só quem fez login (você e o sócio) lê e grava.
 drop policy if exists "logados leem" on public.docs;
 drop policy if exists "logados gravam" on public.docs;

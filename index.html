@@ -371,7 +371,7 @@ const cfg=window.LATECH_CFG||{};
 let chan=null;
 async function carregar(){
   sync.textContent='Carregando…';
-  const all=[];for(let from=0;;from+=1000){const {data,error}=await sb.from('docs').select('col,id,data').range(from,from+999);if(error){sync.textContent='Erro';const semTab=/docs|PGRST205|42P01|schema cache/i.test((error.code||'')+' '+error.message);lastErr=semTab?'A tabela do sistema não existe no Supabase. Rode o setup.sql no SQL Editor.':'Erro ao carregar os dados: '+error.message;showWarn(lastErr);return}all.push(...data);if(data.length<1000)break}
+  const all=[];for(let from=0;;from+=1000){const {data,error}=await sb.from('docs').select('col,id,data').range(from,from+999);if(error){sync.textContent='Erro';const semTab=/PGRST205|42P01|schema cache|does not exist/i.test((error.code||'')+' '+error.message);lastErr=semTab?'A tabela do sistema não existe no Supabase. Rode o setup.sql no SQL Editor.':'Erro ao carregar os dados: '+error.message;showWarn(lastErr);return}all.push(...data);if(data.length<1000)break}
   for(const c of Object.keys(S))S[c]=[];
   for(const r of all)if(S[r.col])S[r.col].push({id:r.id,...r.data});
   db=sb;lastErr='';sync.textContent='Sincronizado';showWarn('');render();

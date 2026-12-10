@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LA TECH Gestão</title>
-<meta name="theme-color" content="#0d0f11">
+<meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -13,41 +13,39 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: painel de bancada, direto, números grandes, nada de enfeite
-   IDEA: a ficha de bancada de uma assistência técnica — etiqueta de OS, gaveta de peças
-   PICTURE: o leitor principal do mês (lucro líquido) grande, com barras de receita/custo/gasto
-   COLOUR and TYPE: aço #d5dbe0, preto, branco, vermelho alarme #e8251a; noite #16191c; Inter Tight + Inter
-   LAYOUT: cabeçalho fino, conteúdo em coluna, abas fixas embaixo no celular */
-:root{color-scheme:light dark;
---bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#ffffff,#22262a);--ink:light-dark(#0d0f11,#eef1f3);
---mute:light-dark(#56606a,#9aa5ae);--line:light-dark(#c3cad0,#343a40);--red:#e8251a;--ok:light-dark(#11804a,#3fcf84);
---warn:light-dark(#9a5b00,#f0b44c);--chip:light-dark(#eef1f3,#2c3136)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE: identidade LA tech: preto absoluto, branco, um traço verde-limão
+   IDEA: a fachada da loja à noite, logo branco sobre preto com a linha verde embaixo
+   PICTURE: o lucro do mês grande, sublinhado em verde como o "tech" do logo
+   COLOUR and TYPE: preto #000, grafite #121212, branco, limão #C4D201; títulos finos (Inter 200) e números fortes (Inter Tight 700)
+   LAYOUT: cabeçalho com logo, conteúdo em coluna, abas fixas embaixo no celular */
+:root{color-scheme:dark;--bg:#000;--panel:#121212;--ink:#f5f5f5;--mute:#9a9a9a;--line:#262626;
+--lime:#C4D201;--red:#ff4d3d;--ok:#C4D201;--warn:#f0b44c;--chip:#1c1c1c}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
-h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;margin:0;line-height:1.1;text-wrap:balance}
-h2{font-size:28px}h3{font-size:18px}
-header{display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) max(4vw,16px) 12px;background:#0d0f11;color:#fff}
-header b{font:700 20px "Inter Tight",sans-serif;letter-spacing:.5px}header b i{color:var(--red);font-style:normal}
-#sync{margin-left:auto;font-size:13px;color:#aab4bc}
+h1,h2,h3{font-family:Inter,sans-serif;margin:0;line-height:1.1;text-wrap:balance}
+h2{font-size:32px;font-weight:200;letter-spacing:-.5px}h3{font-size:18px;font-weight:600}
+h2::after{content:"";display:block;width:48px;height:3px;background:var(--lime);margin-top:8px}
+header{display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) max(4vw,16px) 12px;background:#000;color:#fff;border-bottom:1px solid var(--line)}
+header img{height:34px;width:auto;display:block}
+#sync{margin-left:auto;font-size:13px;color:#8a8a8a}
 main{max-width:1100px;margin:0 auto;padding:16px max(4vw,16px)}
 .view{display:none}.view.on{display:block}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
-.card{background:var(--panel);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 1px 0 var(--line)}
+.card{background:var(--panel);border-radius:14px;padding:16px;margin-bottom:14px;border:1px solid var(--line)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
-.big{font:700 clamp(36px,8vw,56px)/1 "Inter Tight",sans-serif;white-space:nowrap}
+.big{font:700 clamp(36px,8vw,56px)/1 "Inter Tight",sans-serif;white-space:nowrap;display:inline-block;padding-bottom:8px;border-bottom:4px solid var(--lime)}
 .lbl{font-size:13px;color:var(--mute)}
 .kpi{font:700 24px "Inter Tight",sans-serif;white-space:nowrap}
 .bar{height:12px;border-radius:6px;background:var(--chip);overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%}
 .neg{color:var(--red)}.pos{color:var(--ok)}
 button,.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
-button.pri{background:var(--red);border-color:var(--red);color:#fff}
+button.pri{background:var(--lime);border-color:var(--lime);color:#000;font-weight:700}
 button.sm{min-height:36px;padding:0 10px;font-size:14px}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:1px}
-input,select,textarea{font:16px Inter,sans-serif;width:100%;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--lime);outline-offset:1px}
+input,select,textarea{font:16px Inter,sans-serif;width:100%;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid #333;background:#0a0a0a;color:var(--ink)}
 textarea{min-height:70px}
 label{display:block;font-size:13px;color:var(--mute);margin-bottom:10px}label>*{margin-top:4px;color:var(--ink)}
 .f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
@@ -55,12 +53,12 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px
 th{font-size:13px;color:var(--mute);font-weight:500}td.n,th.n{text-align:right;white-space:nowrap}
 tr.click{cursor:pointer}tr.click:hover{background:var(--chip)}
 .tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:999px;background:var(--chip);white-space:nowrap}
-.tag.red{background:var(--red);color:#fff}.tag.ok{background:var(--ok);color:#fff}.tag.warn{background:var(--warn);color:#fff}
-.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.seg button{min-height:36px;font-size:14px}.seg button.on{background:#0d0f11;color:#fff;border-color:#0d0f11}
-nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#0d0f11;padding-bottom:env(safe-area-inset-bottom);z-index:5}
-nav button{flex:1;border:0;border-radius:0;background:none;color:#aab4bc;min-height:62px;font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0 2px}
+.tag.red{background:var(--red);color:#fff}.tag.ok{background:var(--lime);color:#000}.tag.warn{background:var(--warn);color:#000}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.seg button{min-height:36px;font-size:14px}.seg button.on{background:#fff;color:#000;border-color:#fff}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#000;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;border:0;border-radius:0;background:none;color:#8a8a8a;min-height:62px;font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0 2px}
 nav button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
-nav button.on{color:#fff;box-shadow:inset 0 3px 0 var(--red)}
+nav button.on{color:#fff;box-shadow:inset 0 3px 0 var(--lime)}
 .empty{color:var(--mute);text-align:center;padding:24px 8px}
 #modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:10}
 #modal.on{display:flex}
@@ -68,7 +66,7 @@ nav button.on{color:#fff;box-shadow:inset 0 3px 0 var(--red)}
 @media(min-width:700px){#modal{align-items:center}#box{border-radius:16px}}
 #box h3{margin-bottom:14px}
 .pc{display:grid;grid-template-columns:minmax(0,1fr) 70px 40px;gap:6px;align-items:center;margin-bottom:6px}
-#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#0d0f11;color:#fff;padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--lime);color:#000;font-weight:600;padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
 #toast.on{opacity:1}
 #login{display:none;max-width:420px;margin:40px auto}#login.on{display:block}body.out main>section,body.out nav{display:none!important}
 #warnbox{display:none;background:var(--red);color:#fff;padding:10px 14px;border-radius:10px;margin-bottom:14px}
@@ -81,10 +79,10 @@ nav button.on{color:#fff;box-shadow:inset 0 3px 0 var(--red)}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 </head>
 <body class="out">
-<header><b>LA <i>TECH</i></b><span id="sync">Conectando…</span><button class="sm" id="bSair" style="display:none;background:none;color:#aab4bc;border-color:#343a40">Sair</button></header>
+<header><img src="logo-h.png" alt="LA tech"><span id="sync">Conectando…</span><button class="sm" id="bSair" style="display:none;background:none;color:#aab4bc;border-color:#343a40">Sair</button></header>
 <main>
 <div id="warnbox"></div>
-<form class="card" id="login"><h2 style="margin-bottom:6px">Entrar</h2><p class="lbl">Use o e-mail e a senha cadastrados para você no sistema.</p>
+<form class="card" id="login"><img src="logo-v.png" alt="LA tech" style="height:120px;display:block;margin:6px auto 22px"><h2 style="margin-bottom:10px">Entrar</h2><p class="lbl">Use o e-mail e a senha cadastrados para você no sistema.</p>
 <label>E-mail<input type="email" id="lEmail" autocomplete="username" required></label>
 <label>Senha<input type="password" id="lSenha" autocomplete="current-password" required></label>
 <button class="pri" style="width:100%">Entrar</button><p class="lbl neg" id="lErr"></p></form>
@@ -198,7 +196,7 @@ function render(){
   const m=$('#mes').value||today().slice(0,7),r=doMes(m);
   // início
   const k=$('#kLiq');k.textContent=brl(r.liq);k.className='big '+(r.liq<0?'neg':'');
-  const rows=[['Vendas de produtos',r.rV,'var(--ok)'],['Serviços (OS entregues)',r.rO,'var(--ok)'],['Custo das peças e produtos',r.cV+r.cO,'var(--mute)'],['Gastos',r.g,'var(--red)']];
+  const rows=[['Vendas de produtos',r.rV,'var(--ok)'],['Serviços (OS entregues)',r.rO,'#ffffff'],['Custo das peças e produtos',r.cV+r.cO,'var(--mute)'],['Gastos',r.g,'var(--red)']];
   const mx=Math.max(1,...rows.map(x=>x[1]));
   $('#bars').innerHTML=rows.map(([l,v,c])=>`<div class="row" style="justify-content:space-between"><span class="lbl">${l}</span><b>${brl(v)}</b></div><div class="bar"><i style="width:${(v/mx*100).toFixed(1)}%;background:${c}"></i></div>`).join('');
   $('#kOs').textContent=S.os.filter(o=>!['Entregue','Cancelada'].includes(o.status)).length;

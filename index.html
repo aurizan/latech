@@ -164,8 +164,9 @@ $('#mes').value=today().slice(0,7);
 
 /* ---------- banco ---------- */
 function put(col,id,data){const a=S[col],i=a.findIndex(x=>x.id===id);if(data===null){if(i>=0)a.splice(i,1)}else if(i>=0)a[i]={id,...data};else a.push({id,...data})}
-async function save(col,id,data){if(!db){toast('Sem conexão: não foi salvo');throw 0}const {error}=await db.from('docs').upsert({col,id,data,updated_at:new Date().toISOString()});if(error)throw new Error('Não salvou: '+error.message);put(col,id,data)}
-async function del(col,id){if(!db){toast('Sem conexão');throw 0}const {error}=await db.from('docs').delete().eq('col',col).eq('id',id);if(error)throw new Error('Não excluiu: '+error.message);put(col,id,null)}
+let lastErr='';
+async function save(col,id,data){if(!db){toast(lastErr||'Sem conexão: não foi salvo');throw 0}const {error}=await db.from('docs').upsert({col,id,data,updated_at:new Date().toISOString()});if(error)throw new Error('Não salvou: '+error.message);put(col,id,data)}
+async function del(col,id){if(!db){toast(lastErr||'Sem conexão');throw 0}const {error}=await db.from('docs').delete().eq('col',col).eq('id',id);if(error)throw new Error('Não excluiu: '+error.message);put(col,id,null)}
 const prod=id=>S.produtos.find(p=>p.id===id);
 async function mudaQtd(id,delta,extra={}){const p=prod(id);if(!p)return;const {id:_,...d}=p;await save('produtos',id,{...d,...extra,qtd:(+p.qtd||0)+delta})}
 
@@ -370,10 +371,10 @@ const cfg=window.LATECH_CFG||{};
 let sb=null,chan=null;
 async function carregar(){
   sync.textContent='Carregando…';
-  const all=[];for(let from=0;;from+=1000){const {data,error}=await sb.from('docs').select('col,id,data').range(from,from+999);if(error){sync.textContent='Erro';showWarn('Erro ao carregar os dados: '+error.message);return}all.push(...data);if(data.length<1000)break}
+  const all=[];for(let from=0;;from+=1000){const {data,error}=await sb.from('docs').select('col,id,data').range(from,from+999);if(error){sync.textContent='Erro';const semTab=/docs|PGRST205|42P01|schema cache/i.test((error.code||'')+' '+error.message);lastErr=semTab?'A tabela do sistema não existe no Supabase. Rode o setup.sql no SQL Editor.':'Erro ao carregar os dados: '+error.message;showWarn(lastErr);return}all.push(...data);if(data.length<1000)break}
   for(const c of Object.keys(S))S[c]=[];
   for(const r of all)if(S[r.col])S[r.col].push({id:r.id,...r.data});
-  db=sb;sync.textContent='Sincronizado';showWarn('');render();
+  db=sb;lastErr='';sync.textContent='Sincronizado';showWarn('');render();
 }
 function entrou(){
   document.body.classList.remove('out');login.classList.remove('on');$('#bSair').style.display='';

@@ -413,7 +413,7 @@ function fOs(o){
   <label>Senha / IMEI<input name="imei" value="${esc(o.imei)}"></label></div>
   <label>Defeito relatado<textarea name="defeito">${esc(o.defeito)}</textarea></label>
   <div class="f2"><label>Status<select name="status">${opt(STATUS,o.status)}</select></label>
-  ${pesSel('pessoa','Responsável (peças saem e o dinheiro fica com)',pess(o))}
+  ${pesSel('pessoa','Responsável',pess(o))}
   <label>Data de entrada<input type="date" name="entrada" value="${esc(o.entrada)}"></label>
   <label>Data de entrega<input type="date" name="entrega" value="${esc(o.entrega)}"></label>
   <label>Garantia (dias)<input name="gar" inputmode="numeric" value="${esc(o.gar??90)}"></label></div>
